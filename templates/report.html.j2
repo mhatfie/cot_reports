@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ pair }} COT Report — Non-Commercial Positioning — {{ latest.report_date }}</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root{--bg:#faf9f5;--card:#fff;--border:#e8e6dc;--text:#1a1915;--text2:#5f5e5a;--text3:#888780;--blue:#3266ad;--red:#e24b4a;--green:#3b6d11;--amber:#ba7517;--green-bg:#eaf3de;--red-bg:#fcebeb;--amber-bg:#faeeda;--gray-bg:#f1efe8;--blue-bg:#e6f1fb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:2rem 1rem;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  .back{font-size:13px;margin-bottom:1rem}.back a{color:var(--blue);text-decoration:none}
+  .rh{border-bottom:1px solid var(--border);padding-bottom:1.25rem;margin-bottom:1.5rem}
+  .rlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.35rem}
+  h1{font-size:24px;font-weight:600;margin-bottom:.25rem}
+  .rsub{font-size:14px;color:var(--text2)}
+  .meta-row{display:flex;gap:1.25rem;margin-top:1rem;flex-wrap:wrap;font-size:12px;color:var(--text3)}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px}
+  .bs{background:var(--green-bg);color:#27500a}.bd{background:var(--red-bg);color:#791f1f}.bw{background:var(--amber-bg);color:#633806}.bn{background:var(--gray-bg);color:#444441}
+  .invert{background:var(--blue-bg);border-radius:10px;padding:1rem 1.25rem;font-size:13px;color:#0c447c;line-height:1.6;margin-bottom:1.5rem}
+  .section{margin-bottom:2rem}
+  .stitle{font-size:13px;font-weight:600;color:var(--text2);letter-spacing:.04em;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:.5rem;text-transform:uppercase}
+  .hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem}
+  .net-value{font-size:44px;font-weight:600;color:{{ net_color }};line-height:1}
+  .net-label{font-size:12px;color:var(--text2);margin-bottom:.3rem}
+  .net-delta{font-size:14px;color:{{ delta_color }};margin-top:.4rem}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--bg);border-radius:8px;padding:.85rem 1rem}
+  .stat-label{font-size:11px;color:var(--text2);margin-bottom:.25rem}
+  .stat-value{font-size:19px;font-weight:600}
+  .stat-delta{font-size:11px;margin-top:2px}
+  .up{color:var(--green)}.down{color:var(--red)}.muted{color:var(--text2)}
+  .bar-outer{height:12px;border-radius:99px;background:var(--gray-bg);overflow:hidden;display:flex;margin-top:1.25rem}
+  .bar-long{background:var(--blue);height:100%}.bar-short{background:var(--red);height:100%}
+  .bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-top:.4rem}
+  .traders{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1rem;font-size:12px;color:var(--text2)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .chart-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;position:relative}
+  .legend{display:flex;gap:1.5rem;justify-content:center;margin-top:.75rem;font-size:12px;color:var(--text2);flex-wrap:wrap}
+  .sw{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+  th{font-weight:600;color:var(--text2);text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px;background:var(--bg)}
+  td{padding:9px 12px;border-bottom:1px solid var(--border)}
+  tr:last-child td{border-bottom:none}
+  td.r{text-align:right}th.r{text-align:right}
+  td.pos{color:var(--green);font-weight:600}td.neg{color:var(--red);font-weight:600}
+  tr.current{background:rgba(50,102,173,0.06)}
+  .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .support{background:var(--gray-bg);border-radius:10px;padding:1rem 1.25rem}
+  .support h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:.4rem}
+  .support .net{font-size:17px;font-weight:600;margin-bottom:.3rem}
+  .support p{font-size:12px;color:var(--text2);line-height:1.55}
+  .note{background:var(--gray-bg);border-radius:10px;padding:1rem 1.25rem;font-size:12px;color:var(--text2);line-height:1.6}
+  footer{margin-top:2rem;font-size:11px;color:var(--text3);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="back"><a href="../index.html">← Report archive</a></p>
+  <div class="rh">
+    <p class="rlabel">CFTC Legacy COT · Futures Only · {{ futures_label }} #{{ cftc_code }}</p>
+    <h1>{{ pair }} — Non-Commercial Positioning</h1>
+    <p class="rsub">Weekly large speculator positioning · mechanically generated</p>
+    <div class="meta-row">
+      <span class="badge {{ net_badge_class }}">● Net {{ net_word }} {{ latest.nc_net | signed }}</span>
+      <span>Positions as of: <strong>{{ latest.report_date }}</strong></span>
+      <span>Contract: {{ contract_size }}</span>
+      <span>Source: CFTC</span>
+    </div>
+  </div>
+
+  {% if inverted %}
+  <div class="invert"><strong>Reading this report:</strong> {{ net_note }} The raw contract figures below are as the CFTC publishes them.</div>
+  {% endif %}
+
+  <div class="section">
+    <p class="stitle">Non-Commercial net position</p>
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="net-label">Net position (large speculators)</p>
+          <p class="net-value">{{ latest.nc_net | signed }}</p>
+          {% if delta is not none %}
+          <p class="net-delta">{{ delta_arrow }} {{ delta | signed }} from prior week ({{ prev.report_date }})</p>
+          {% else %}
+          <p class="net-delta muted">No prior week in history yet</p>
+          {% endif %}
+        </div>
+        <span class="badge {{ net_badge_class }}" style="font-size:12px;padding:4px 12px">{{ net_word | upper }}</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><p class="stat-label">Gross longs</p><p class="stat-value">{{ latest.nc_long | comma }}</p>
+          {% if delta_long is not none %}<p class="stat-delta {{ 'up' if delta_long >= 0 else 'down' }}">{{ '▲' if delta_long >= 0 else '▼' }} {{ delta_long | signed }}</p>{% endif %}</div>
+        <div class="stat"><p class="stat-label">Gross shorts</p><p class="stat-value">{{ latest.nc_short | comma }}</p>
+          {% if delta_short is not none %}<p class="stat-delta {{ 'down' if delta_short >= 0 else 'up' }}">{{ '▲' if delta_short >= 0 else '▼' }} {{ delta_short | signed }}</p>{% endif %}</div>
+        <div class="stat"><p class="stat-label">Spreads</p><p class="stat-value">{{ latest.nc_spread | comma }}</p>
+          <p class="stat-delta muted">{{ latest.pct_of_oi(latest.nc_spread) }}% of OI</p></div>
+      </div>
+      <div class="bar-outer">
+        <div class="bar-long" style="width:{{ long_share }}%"></div>
+        <div class="bar-short" style="width:{{ short_share }}%"></div>
+      </div>
+      <div class="bar-labels">
+        <span>{{ long_share }}% long</span>
+        <span>{{ short_share }}% short</span>
+      </div>
+      {% if latest.traders_nc_long or latest.traders_nc_short %}
+      <div class="traders">
+        <span><span class="dot" style="background:var(--blue)"></span>{{ latest.traders_nc_long or 0 }} long traders</span>
+        <span><span class="dot" style="background:var(--red)"></span>{{ latest.traders_nc_short or 0 }} short traders</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="stitle">Net position history</p>
+    <div class="chart-box" style="height:320px">
+      <canvas id="histChart"></canvas>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background:#3266ad"></span>NC net position</span>
+      <span><span class="sw" style="background:#888780"></span>Long/short flip line</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="stitle">Recent reports</p>
+    <table>
+      <thead><tr><th>Date</th><th class="r">NC Long</th><th class="r">NC Short</th><th class="r">Net</th><th class="r">Wk chg</th></tr></thead>
+      <tbody>
+        {% for row in recent_rows %}
+        <tr {{ 'class="current"' if loop.last else '' }}>
+          <td>{{ '<strong>' + row.date + '</strong>' if loop.last else row.date }}</td>
+          <td class="r">{{ row.long | comma }}</td>
+          <td class="r">{{ row.short | comma }}</td>
+          <td class="r {{ 'pos' if row.net >= 0 else 'neg' }}">{{ row.net | signed }}</td>
+          <td class="r {{ 'pos' if (row.chg is not none and row.chg >= 0) else ('neg' if row.chg is not none else '') }}">{{ row.chg | signed if row.chg is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <p class="stitle">Supporting context — other categories</p>
+    <div class="support-grid">
+      <div class="support">
+        <h4>Commercials (hedgers)</h4>
+        <p class="net" style="color:{{ 'var(--green)' if latest.comm_net >= 0 else 'var(--red)' }}">{{ latest.comm_net | signed }} net {{ 'long' if latest.comm_net >= 0 else 'short' }}</p>
+        <p>Long {{ latest.comm_long | comma }} / Short {{ latest.comm_short | comma }}. Commercials are the natural counterparty to speculative positioning.</p>
+      </div>
+      <div class="support">
+        <h4>Non-Reportable (small specs)</h4>
+        <p class="net" style="color:{{ 'var(--green)' if latest.nonrept_net >= 0 else 'var(--red)' }}">{{ latest.nonrept_net | signed }} net {{ 'long' if latest.nonrept_net >= 0 else 'short' }}</p>
+        <p>Long {{ latest.nonrept_long | comma }} / Short {{ latest.nonrept_short | comma }}. Retail and small traders below reporting threshold.</p>
+      </div>
+      <div class="support">
+        <h4>Open Interest</h4>
+        <p class="net">{{ latest.open_interest | comma }}</p>
+        <p>Total contracts outstanding. Large OI swings can signal trend shifts or volatility regime changes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Data &amp; methodology:</strong> CFTC Legacy COT Report, Futures Only, contract #{{ cftc_code }} ({{ futures_label }}). Non-Commercial = large speculators. Weekly change computed from the stored series. COT data reflects Tuesday positions, released the following Friday, and carries a 3–10 day lag. Generated mechanically on {{ generated_on }}. Not investment advice.</div>
+  <footer>{{ pair }} Non-Commercial Positioning · {{ latest.report_date }}</footer>
+</div>
+<script>
+(function(){
+  var labels = {{ chart_labels | tojson }};
+  var data = {{ chart_values | tojson }};
+  new Chart(document.getElementById('histChart'),{
+    type:'line',
+    data:{labels:labels,datasets:[
+      {label:'NC net position',data:data,borderColor:'#3266ad',backgroundColor:'rgba(50,102,173,0.07)',fill:true,tension:0.35,
+       pointRadius:data.map(function(v,i){return i===data.length-1?6:3;}),
+       pointBackgroundColor:'#3266ad',
+       pointBorderColor:data.map(function(v,i){return i===data.length-1?'#fff':'#3266ad';}),
+       pointBorderWidth:data.map(function(v,i){return i===data.length-1?2:0;}),
+       borderWidth:2},
+      {label:'Zero line',data:labels.map(function(){return 0;}),borderColor:'#888780',borderWidth:1,pointRadius:0,fill:false}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){
+        var v=ctx.parsed.y;
+        if(ctx.dataset.label==='Zero line')return ' Long/short flip line';
+        return ' NC net: '+(v>=0?'+':'')+v.toLocaleString();
+      }}}},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{color:'#5f5e5a',font:{size:10},maxRotation:40}},
+        y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{color:'#5f5e5a',font:{size:10},callback:function(v){return v.toLocaleString();}}}
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
