@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COT Positioning Reports — Weekly Archive</title>
+<style>
+  :root{--bg:#faf9f5;--card:#fff;--border:#e8e6dc;--text:#1a1915;--text2:#5f5e5a;--text3:#888780;--blue:#3266ad;--red:#e24b4a;--green:#3b6d11;--amber:#ba7517;--green-bg:#eaf3de;--red-bg:#fcebeb;--amber-bg:#faeeda;--gray-bg:#f1efe8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:3rem 1rem;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto}
+  .rlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.4rem}
+  h1{font-size:26px;font-weight:600;margin-bottom:.4rem}
+  .sub{font-size:14px;color:var(--text2);margin-bottom:2.5rem}
+  h2{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin:2rem 0 1rem;border-bottom:1px solid var(--border);padding-bottom:.5rem}
+  .card{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:.75rem;text-decoration:none;color:var(--text);transition:border-color .15s}
+  .card:hover{border-color:var(--blue)}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .card-title{font-size:16px;font-weight:600}
+  .card-sub{font-size:13px;color:var(--text2);margin-top:.3rem}
+  .badge{display:inline-flex;font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px}
+  .bs{background:var(--green-bg);color:#27500a}.bd{background:var(--red-bg);color:#791f1f}.bw{background:var(--amber-bg);color:#633806}.bn{background:var(--gray-bg);color:#444441}
+  footer{margin-top:3rem;font-size:11px;color:var(--text3);text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="rlabel">CFTC Legacy COT · Non-Commercial Focus</p>
+  <h1>Weekly COT Positioning Reports</h1>
+  <p class="sub">Large speculator positioning in CME currency futures, generated mechanically from CFTC data. Non-Commercial focus with commercial and retail context.</p>
+
+  {% for week in weeks %}
+  <h2>Week of {{ week.date }}</h2>
+  {% for card in week.cards %}
+  <a class="card" href="{{ card.href }}">
+    <div class="card-top"><span class="card-title">{{ card.pair }}</span><span class="badge {{ card.badge_class }}">NET {{ card.net_word | upper }} {{ card.net }}</span></div>
+    <p class="card-sub">Long {{ card.long }} / Short {{ card.short }} · OI {{ card.oi }}{% if card.chg %} · {{ card.chg }} wk/wk{% endif %}</p>
+  </a>
+  {% endfor %}
+  {% endfor %}
+
+  <footer>
+    Data: CFTC Legacy COT Reports (Futures Only), publicreporting.cftc.gov<br>
+    {% for c in contracts %}{{ c.futures_label }} #{{ c.cftc_code }} ({{ c.contract_size }}/contract){% if not loop.last %} · {% endif %}{% endfor %}<br>
+    COT data reflects Tuesday positions, released Friday. Generated {{ generated_on }}. Not investment advice.
+  </footer>
+</div>
+</body>
+</html>
