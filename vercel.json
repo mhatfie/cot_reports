@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "echo 'Using the checked-in static site'",
+  "installCommand": "true",
+  "outputDirectory": "output/cot-reports"
+}
