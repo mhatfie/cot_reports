@@ -99,27 +99,26 @@
         <div class="bar-short" style="width:51.3%"></div>
       </div>
       <div class="bar-labels">
-        <span><span class="dot" style="background:var(--blue)"></span>230,307 longs — 28.8% of OI</span>
-        <span><span class="dot" style="background:var(--red)"></span>242,912 shorts — 30.4% of OI</span>
+        <span>48.7% long</span>
+        <span>51.3% short</span>
       </div>
       
       <div class="traders">
-        <span><span class="dot" style="background:var(--blue)"></span>83 traders long</span>
-        <span><span class="dot" style="background:var(--red)"></span>60 traders short</span>
-        <span style="color:var(--text3)">Total market: 327 traders</span>
+        <span><span class="dot" style="background:var(--blue)"></span>83 long traders</span>
+        <span><span class="dot" style="background:var(--red)"></span>60 short traders</span>
       </div>
       
     </div>
   </div>
 
   <div class="section">
-    <p class="stitle">Historical context — NC net position</p>
-    <div class="chart-box">
-      <div style="height:280px"><canvas id="histChart"></canvas></div>
-      <div class="legend">
-        <span><span class="sw" style="background:var(--blue)"></span>NC net position</span>
-        <span><span class="sw" style="background:#888780"></span>Zero line (long/short flip)</span>
-      </div>
+    <p class="stitle">Net position history</p>
+    <div class="chart-box" style="height:320px">
+      <canvas id="histChart"></canvas>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background:#3266ad"></span>NC net position</span>
+      <span><span class="sw" style="background:#888780"></span>Long/short flip line</span>
     </div>
   </div>
 
@@ -176,10 +175,14 @@
       <div class="support">
         <h4>Non-Reportable (small specs)</h4>
         <p class="net" style="color:var(--green)">+25,995 net long</p>
-        <p>Long 82,849 / Short 56,854. Below the CFTC reporting threshold; often associated with retail.</p>
+        <p>Long 82,849 / Short 56,854. Retail and small traders below reporting threshold.</p>
+      </div>
+      <div class="support">
+        <h4>Open Interest</h4>
+        <p class="net">799,495</p>
+        <p>Total contracts outstanding. Large OI swings can signal trend shifts or volatility regime changes.</p>
       </div>
     </div>
-    <p style="font-size:11px;color:var(--text3);margin-top:.6rem">Open interest: 799,495 contracts · Each contract = EUR 125,000</p>
   </div>
 
   <div class="note"><strong>Data &amp; methodology:</strong> CFTC Legacy COT Report, Futures Only, contract #099741 (CME EUR FX). Non-Commercial = large speculators. Weekly change computed from the stored series. COT data reflects Tuesday positions, released the following Friday, and carries a 3–10 day lag. Generated mechanically on 2026-07-18. Not investment advice.</div>
@@ -208,7 +211,7 @@
       }}}},
       scales:{
         x:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{color:'#5f5e5a',font:{size:10},maxRotation:40}},
-        y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{color:'#5f5e5a',font:{size:11},callback:function(v){return(v>=0?'+':'')+Math.round(v/1000)+'k';}}}
+        y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{color:'#5f5e5a',font:{size:10},callback:function(v){return v.toLocaleString();}}}
       }
     }
   });

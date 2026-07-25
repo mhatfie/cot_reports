@@ -1,0 +1,62 @@
+[
+  {
+    "report_date": "2026-06-23",
+    "open_interest": 785477,
+    "nc_long": 247332,
+    "nc_short": 217174,
+    "nc_spread": 24971,
+    "comm_long": 431837,
+    "comm_short": 489020,
+    "nonrept_long": 81337,
+    "nonrept_short": 54312,
+    "traders_total": 337,
+    "traders_nc_long": 89,
+    "traders_nc_short": 60,
+    "traders_nc_spread": 32
+  },
+  {
+    "report_date": "2026-06-30",
+    "open_interest": 790076,
+    "nc_long": 235658,
+    "nc_short": 234559,
+    "nc_spread": 25477,
+    "comm_long": 448473,
+    "comm_short": 473152,
+    "nonrept_long": 80468,
+    "nonrept_short": 56888,
+    "traders_total": 341,
+    "traders_nc_long": 80,
+    "traders_nc_short": 72,
+    "traders_nc_spread": 33
+  },
+  {
+    "report_date": "2026-07-07",
+    "open_interest": 794833,
+    "nc_long": 223430,
+    "nc_short": 239657,
+    "nc_spread": 27201,
+    "comm_long": 460669,
+    "comm_short": 470693,
+    "nonrept_long": 83533,
+    "nonrept_short": 57282,
+    "traders_total": 329,
+    "traders_nc_long": 84,
+    "traders_nc_short": 59,
+    "traders_nc_spread": 30
+  },
+  {
+    "report_date": "2026-07-14",
+    "open_interest": 799495,
+    "nc_long": 230307,
+    "nc_short": 242912,
+    "nc_spread": 28745,
+    "comm_long": 457594,
+    "comm_short": 470984,
+    "nonrept_long": 82849,
+    "nonrept_short": 56854,
+    "traders_total": 327,
+    "traders_nc_long": 83,
+    "traders_nc_short": 60,
+    "traders_nc_spread": 31
+  }
+]
